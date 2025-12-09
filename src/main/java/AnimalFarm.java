@@ -42,14 +42,14 @@ public class AnimalFarm {
     public HashSet<String> uniqueNames() {
 
         HashSet<String> uniqueName = new HashSet<>();
-        for(String line: farmAnimals) {
-        try {
-            String[] parts = line.split(" ");
-            String name = parts[1];
-            uniqueName.add (name);
-        }
-        catch (Exception exception) {
-            System.out.println("Please correct string " + line + ". Incorrect input data");
+        for (String line : farmAnimals) {
+            try {
+                String[] parts = line.split(" ");
+                String name = parts[1];
+                uniqueName.add(name);
+            } catch (Exception exception) {
+                System.out.println("Please correct string " + line + ". Incorrect input data");
             }
+        }
     }
 }
