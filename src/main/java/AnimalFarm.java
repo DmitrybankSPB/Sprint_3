@@ -18,22 +18,20 @@ public class AnimalFarm {
         countList.put(Animal.NOT_DEFINED, 0);
         countList.put(Animal.CAT, 0);
 
-        for (int i = 0; i < countList.size(); i++) {
+        for (String line: farmAnimals) {
 
-            String typeOfAnimal = farmAnimals.get(i).split(" ")[0];
+            String typeOfAnimal = line.split(" ")[0];
             Animal key = Animal.valueOf(typeOfAnimal);
 
             try {
-                key = Animal.valueOf(typeOfAnimal);
+                int counter = countList.get(key);
+                counter += 1;
+                countList.put(key, counter);
+
             } catch (Exception exception) {
                 System.out.println("Please correct string " + typeOfAnimal + ". Incorrect input data.");
             }
 
-            if (countList.containsKey(key)) {
-                int counter = countList.get(key);
-                counter += 1;
-                countList.put(key, counter);
-            }
         }
 
         return countList;
@@ -50,6 +48,21 @@ public class AnimalFarm {
             } catch (Exception exception) {
                 System.out.println("Please correct string " + line + ". Incorrect input data");
             }
+            return uniqueName;
         }
+    }
+
+    public void addTypeAndNameAnimal() {
+
+    }
+
+    @Override
+    public String toString() {
+        for (String line: farmAnimals) {
+            StringBuilder sb = new StringBuilder(line);
+            sb.append("\n");
+            return sb.toString();
+        }
+
     }
 }
