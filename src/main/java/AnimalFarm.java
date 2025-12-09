@@ -21,9 +21,9 @@ public class AnimalFarm {
         for (String line: farmAnimals) {
 
             String typeOfAnimal = line.split(" ")[0];
-            Animal key = Animal.valueOf(typeOfAnimal);
 
             try {
+                Animal key = Animal.valueOf(typeOfAnimal);
                 int counter = countList.get(key);
                 counter += 1;
                 countList.put(key, counter);
@@ -33,36 +33,45 @@ public class AnimalFarm {
             }
 
         }
-
         return countList;
     }
 
     public HashSet<String> uniqueNames() {
 
         HashSet<String> uniqueName = new HashSet<>();
+
         for (String line : farmAnimals) {
-            try {
-                String[] parts = line.split(" ");
+            String[] parts = line.split(" ");
+            if (parts.length > 1) {
                 String name = parts[1];
                 uniqueName.add(name);
-            } catch (Exception exception) {
+            }
+            else {
                 System.out.println("Please correct string " + line + ". Incorrect input data");
             }
-            return uniqueName;
         }
+        return uniqueName;
     }
 
-    public void addTypeAndNameAnimal() {
+    public void addAnimal(Animal type, String name) {
+        farmAnimals.add(type + " " + name.trim());
+    }
 
+    public void addAnimal (Animal type) {
+        farmAnimals.add(type + " N");
+    }
+
+    public void addAnimal (String name) {
+        farmAnimals.add (Animal.NOT_DEFINED + " " + name.trim());
     }
 
     @Override
     public String toString() {
+        StringBuilder sb = new StringBuilder();
         for (String line: farmAnimals) {
-            StringBuilder sb = new StringBuilder(line);
+            sb.append(line);
             sb.append("\n");
-            return sb.toString();
         }
-
+        return sb.toString();
     }
 }
