@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 
 public class AnimalFarm {
@@ -11,32 +12,44 @@ public class AnimalFarm {
 
     public HashMap<Animal, Integer> countedAnimals() {
         HashMap<Animal, Integer> countList = new HashMap<>();
-        countList.put(Animal.CAT, 0);
         countList.put(Animal.COW, 0);
         countList.put(Animal.DOG, 0);
         countList.put(Animal.HORSE, 0);
         countList.put(Animal.NOT_DEFINED, 0);
+        countList.put(Animal.CAT, 0);
 
-        String typeOfAnimal = farmAnimals.get(0).split(" ")[0];
+        for (int i = 0; i < countList.size(); i++) {
 
-        Animal key;
+            String typeOfAnimal = farmAnimals.get(i).split(" ")[0];
+            Animal key = Animal.valueOf(typeOfAnimal);
+
+            try {
+                key = Animal.valueOf(typeOfAnimal);
+            } catch (Exception exception) {
+                System.out.println("Please correct string " + typeOfAnimal + ". Incorrect input data.");
+            }
+
+            if (countList.containsKey(key)) {
+                int counter = countList.get(key);
+                counter += 1;
+                countList.put(key, counter);
+            }
+        }
+
+        return countList;
+    }
+
+    public HashSet<String> uniqueNames() {
+
+        HashSet<String> uniqueName = new HashSet<>();
+        for(String line: farmAnimals) {
         try {
-            key = Animal.valueOf(typeOfAnimal);
+            String[] parts = line.split(" ");
+            String name = parts[1];
+            uniqueName.add (name);
         }
-        catch {
-            key = Animal.NOT_DEFINED;
-        }
-
-
-        if (countList.containsKey(a)) {
-            int counter = countList.get(a);
-            counter += 1;
-            countList.put(a, counter);
-        }
-        else {
-
-        }
-
-        return
+        catch (Exception exception) {
+            System.out.println("Please correct string " + line + ". Incorrect input data");
+            }
     }
 }
