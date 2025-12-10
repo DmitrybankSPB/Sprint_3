@@ -29,7 +29,7 @@ public class AnimalFarm {
                 countList.put(key, counter);
 
             } catch (Exception exception) {
-                System.out.println("Please correct string " + typeOfAnimal + ". Incorrect input data.");
+                System.out.println("Please correct string "  + typeOfAnimal + ". Incorrect input data.");
             }
 
         }
